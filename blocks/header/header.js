@@ -1,6 +1,6 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
- 
+
 /*
  * Header
  * Reads the /nav document and renders:
@@ -14,11 +14,11 @@ import { loadFragment } from '../fragment/fragment.js';
  *
  * The image doesn't need its own link; it always goes to the home page.
  */
- 
+
 function normalizePath(path) {
   return path.replace(/\/index$/, '/').replace(/(.)\/$/, '$1');
 }
- 
+
 function isCurrent(href) {
   try {
     const url = new URL(href, window.location.href);
@@ -31,25 +31,25 @@ function isCurrent(href) {
     return false;
   }
 }
- 
+
 export default async function decorate(block) {
   const navMeta = getMetadata('nav');
   const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
   const fragment = await loadFragment(navPath);
- 
+
   block.textContent = '';
   if (!fragment) return;
- 
+
   const nav = document.createElement('nav');
   nav.id = 'nav';
   nav.setAttribute('aria-label', 'Main');
- 
+
   // ---- brand: round profile photo linking home ----
   const brand = document.createElement('a');
   brand.className = 'nav-brand';
   brand.href = '/';
   brand.setAttribute('aria-label', 'Home');
- 
+
   const picture = fragment.querySelector('picture');
   if (picture) {
     const img = picture.querySelector('img');
@@ -61,7 +61,7 @@ export default async function decorate(block) {
     }
     brand.append(picture);
   }
- 
+
   // ---- links: every link in the nav doc that isn't the brand ----
   const list = document.createElement('ul');
   list.className = 'nav-links';
@@ -79,9 +79,9 @@ export default async function decorate(block) {
     li.append(link);
     list.append(li);
   });
- 
+
   nav.append(brand, list);
- 
+
   const wrapper = document.createElement('div');
   wrapper.className = 'nav-wrapper';
   wrapper.append(nav);

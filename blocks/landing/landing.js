@@ -14,7 +14,7 @@
  * Cell order doesn't matter: the picture goes to the media column,
  * everything else goes to the details column.
  */
- 
+
 const SOCIAL = {
   github: {
     label: 'GitHub',
@@ -29,7 +29,7 @@ const SOCIAL = {
     svg: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/></svg>',
   },
 };
- 
+
 function socialKey(href) {
   try {
     const { hostname } = new URL(href, window.location.href);
@@ -38,21 +38,21 @@ function socialKey(href) {
     return null;
   }
 }
- 
+
 function isSocialParagraph(p) {
   const links = [...p.querySelectorAll('a')];
   return links.length > 0 && links.every((a) => socialKey(a.href));
 }
- 
+
 export default function decorate(block) {
   // page-level hook: lets landing.css lock the page to one screen
   document.body.classList.add('landing-page');
- 
+
   const details = document.createElement('div');
   details.className = 'landing-details';
   const media = document.createElement('div');
   media.className = 'landing-media';
- 
+
   // flatten all authored cells into the two columns
   [...block.querySelectorAll(':scope > div > div')].forEach((cell) => {
     [...cell.children].forEach((el) => {
@@ -60,14 +60,14 @@ export default function decorate(block) {
       else details.append(el);
     });
   });
- 
+
   // LCP image: load it right away
   const img = media.querySelector('img');
   if (img) {
     img.loading = 'eager';
     img.setAttribute('fetchpriority', 'high');
   }
- 
+
   // social links: paragraphs that contain only github/linkedin/instagram links
   const social = document.createElement('div');
   social.className = 'landing-social';
@@ -85,7 +85,7 @@ export default function decorate(block) {
     if (!social.isConnected) p.replaceWith(social);
     else p.remove();
   });
- 
+
   // CTA buttons (boilerplate already turned lone links into .button)
   const actions = document.createElement('div');
   actions.className = 'landing-actions';
@@ -93,6 +93,6 @@ export default function decorate(block) {
     if (i === 0) p.before(actions);
     actions.append(p);
   });
- 
+
   block.replaceChildren(details, media);
 }
