@@ -252,16 +252,19 @@
   top: 120px;
   height: 28px;
 }
+
 .scoops-demo .sd-btn-up {
   left: -3px;
   top: 170px;
   height: 52px;
 }
+
 .scoops-demo .sd-btn-down {
   left: -3px;
   top: 232px;
   height: 52px;
 }
+
 .scoops-demo .sd-btn-power {
   right: -3px;
   top: 190px;
