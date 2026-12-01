@@ -217,6 +217,12 @@ export default function decorate(block) {
     if (img) img.loading = 'eager';
     content.prepend(h('div', { class: 'scoops-demo-appicon' }, appIcon));
   }
+  const heading = content.querySelector(':scope > h1, :scope > h2');
+  const before = heading && heading.previousElementSibling;
+  if (before && before.tagName === 'P' && !before.querySelector('a, picture')) {
+    before.classList.add('scoops-demo-eyebrow');
+  }
+
   const buttons = [...content.querySelectorAll(':scope > .button-wrapper')];
   if (buttons.length) {
     const actions = h('div', { class: 'scoops-demo-actions' });
@@ -356,8 +362,8 @@ export default function decorate(block) {
     h(
       'div',
       { class: 'sd-segmented', 'aria-hidden': 'true' },
-      h('span', { class: 'is-on', text: 'This period' }),
-      h('span', { text: 'All history' }),
+      h('span', { class: 'sd-seg is-on', text: 'This period' }),
+      h('span', { class: 'sd-seg', text: 'All history' }),
     ),
     h('div', { class: 'sd-card' }, h('span', { class: 'sd-muted', text: 'All scoops' }), chartTotal),
     h('div', { class: 'sd-card sd-chart' }, donut, legend, chartEmpty),
@@ -484,7 +490,7 @@ export default function decorate(block) {
       h(
         'span',
         { class: 'sd-entry-amt' },
-        h('span', { text: `${isIncome ? '+' : '-'}${fmt(e.cents)}` }),
+        h('span', { class: 'sd-entry-value', text: `${isIncome ? '+' : '-'}${fmt(e.cents)}` }),
         h('span', { class: 'sd-entry-date', text: e.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) }),
       ),
     );
@@ -546,7 +552,7 @@ export default function decorate(block) {
       h(
         'span',
         { class: 'sd-entry-amt' },
-        h('span', { text: fmt(c.cents) }),
+        h('span', { class: 'sd-entry-value', text: fmt(c.cents) }),
         h('span', { class: 'sd-entry-date', text: `${Math.round((c.cents / total) * 100)}%` }),
       ),
     )));

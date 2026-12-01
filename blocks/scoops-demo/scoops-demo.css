@@ -100,20 +100,19 @@
   color: var(--sd-accent);
 }
 
-/* a short line before the heading reads as an eyebrow */
-.scoops-demo .scoops-demo-content > p:first-child,
-.scoops-demo .scoops-demo-appicon + p {
+.scoops-demo .scoops-demo-content p {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--sd-muted);
+}
+
+/* a short line before the heading reads as an eyebrow (class set in JS) */
+.scoops-demo .scoops-demo-content .scoops-demo-eyebrow {
   margin: 0 0 12px;
   font-family: var(--heading-font-family);
   font-size: var(--body-font-size-xs);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--sd-muted);
-}
-
-.scoops-demo .scoops-demo-content p {
-  font-size: clamp(1rem, 1.3vw, 1.15rem);
-  line-height: 1.6;
   color: var(--sd-muted);
 }
 
@@ -209,17 +208,6 @@
   color: var(--sd-muted);
 }
 
-.scoops-demo.is-waiting .sd-phone {
-  opacity: 0;
-  transform: translateY(40px) rotate(2deg);
-}
-
-.scoops-demo.is-in .sd-phone {
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 /* ==========================================================
    The phone
    ========================================================== */
@@ -241,6 +229,17 @@
   color: var(--sd-text);
 }
 
+.scoops-demo.is-waiting .sd-phone {
+  opacity: 0;
+  transform: translateY(40px) rotate(2deg);
+}
+
+.scoops-demo.is-in .sd-phone {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .scoops-demo .sd-btn {
   position: absolute;
   width: 4px;
@@ -248,10 +247,26 @@
   background: #1c1c1f;
 }
 
-.scoops-demo .sd-btn-action { left: -3px; top: 120px; height: 28px; }
-.scoops-demo .sd-btn-up { left: -3px; top: 170px; height: 52px; }
-.scoops-demo .sd-btn-down { left: -3px; top: 232px; height: 52px; }
-.scoops-demo .sd-btn-power { right: -3px; top: 190px; height: 84px; }
+.scoops-demo .sd-btn-action {
+  left: -3px;
+  top: 120px;
+  height: 28px;
+}
+.scoops-demo .sd-btn-up {
+  left: -3px;
+  top: 170px;
+  height: 52px;
+}
+.scoops-demo .sd-btn-down {
+  left: -3px;
+  top: 232px;
+  height: 52px;
+}
+.scoops-demo .sd-btn-power {
+  right: -3px;
+  top: 190px;
+  height: 84px;
+}
 
 .scoops-demo .sd-screen {
   position: relative;
@@ -371,7 +386,7 @@
 }
 
 .scoops-demo .sd-title {
-  margin: 14px 0 14px;
+  margin: 14px 0;
   font-family: var(--sd-app-font);
   font-size: 26px;
   font-weight: 800;
@@ -563,11 +578,6 @@
   transform: translateX(-50%);
 }
 
-.scoops-demo .sd-phone.coach-add .sd-quick-scoop .sd-coach,
-.scoops-demo .sd-phone.coach-tab .sd-coach-tab {
-  display: block;
-}
-
 /* activity */
 .scoops-demo .sd-activity,
 .scoops-demo .sd-catlist,
@@ -646,7 +656,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.scoops-demo .sd-entry.is-income .sd-entry-amt > span:first-child {
+.scoops-demo .sd-entry.is-income .sd-entry-value {
   color: #1f9d55;
 }
 
@@ -672,12 +682,12 @@
   text-align: center;
 }
 
-.scoops-demo .sd-segmented span {
+.scoops-demo .sd-seg {
   padding: 6px 0;
   border-radius: 8px;
 }
 
-.scoops-demo .sd-segmented .is-on {
+.scoops-demo .sd-seg.is-on {
   background: #fff;
   box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
 }
@@ -792,6 +802,11 @@
   bottom: auto;
   border-top-color: var(--sd-blue);
   border-bottom-color: transparent;
+}
+
+.scoops-demo .sd-phone.coach-add .sd-quick-scoop .sd-coach,
+.scoops-demo .sd-phone.coach-tab .sd-coach-tab {
+  display: block;
 }
 
 /* toast */
@@ -1021,13 +1036,27 @@
 
 /* ---------- keyframes ---------- */
 @keyframes sd-fade {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes sd-pop {
-  0% { opacity: 0; transform: translateY(12px) scale(0.96); }
-  100% { opacity: 1; transform: none; }
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes sd-bump {
@@ -1047,12 +1076,24 @@
 }
 
 @keyframes sd-slide-in {
-  from { opacity: 0; transform: translateX(-16px); background: #eef2ff; }
-  to { opacity: 1; transform: none; background: transparent; }
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+    background: #eef2ff;
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    background: transparent;
+  }
 }
 
 @keyframes sd-key {
-  50% { background: #e4dfd2; transform: scale(0.95); }
+  50% {
+    background: #e4dfd2;
+    transform: scale(0.95);
+  }
 }
 
 @keyframes sd-draw {
