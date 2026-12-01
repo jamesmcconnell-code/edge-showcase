@@ -1,0 +1,144 @@
+.timeline {
+  --tl-ink: var(--text-color, #131313);
+  --tl-muted: #4a4a4a;
+  --tl-line: #e2e2e2;
+  --tl-accent: var(--link-color, #3b63fb);
+  --tl-x: 15px;
+
+  position: relative;
+  max-width: 820px;
+  margin-top: 32px;
+}
+
+@media (width >= 900px) {
+  .timeline {
+    --tl-x: 23px;
+  }
+}
+
+.timeline .timeline-track {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: var(--tl-x);
+  width: 3px;
+  border-radius: 2px;
+  background: var(--tl-line);
+  transform: translateX(-50%);
+}
+
+.timeline .timeline-progress {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tl-ink);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.timeline.is-static .timeline-progress {
+  transform: none;
+}
+
+.timeline .timeline-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline .timeline-item {
+  position: relative;
+  padding: 0 0 48px calc(var(--tl-x) * 2 + 24px);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline .timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline .timeline-item.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.timeline .timeline-marker {
+  position: absolute;
+  top: 4px;
+  left: var(--tl-x);
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 3px solid var(--tl-line);
+  border-radius: 50%;
+  background: var(--background-color, #fff);
+  transform: translateX(-50%) scale(0.85);
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.timeline .timeline-item.is-reached .timeline-marker {
+  border-color: var(--tl-ink);
+  background: var(--tl-ink);
+  transform: translateX(-50%) scale(1);
+}
+
+.timeline .timeline-item.is-milestone .timeline-marker {
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-width: 4px;
+}
+
+.timeline .timeline-item.is-milestone.is-reached .timeline-marker {
+  border-color: var(--tl-accent);
+  background: var(--background-color, #fff);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--tl-accent) 18%, transparent);
+}
+
+.timeline .timeline-label {
+  margin: 0 0 6px;
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tl-muted);
+}
+
+.timeline .timeline-item.is-milestone .timeline-label {
+  color: var(--tl-accent);
+}
+
+.timeline .timeline-body > :is(h2, h3, h4) {
+  margin: 0 0 8px;
+  font-size: var(--heading-font-size-m);
+  line-height: 1.2;
+}
+
+.timeline .timeline-body p {
+  margin: 0.5em 0 0;
+  color: var(--tl-muted);
+  line-height: 1.6;
+}
+
+.timeline .timeline-body .timeline-label + :is(h2, h3, h4) {
+  margin-top: 0;
+}
+
+.timeline .timeline-media {
+  margin-top: 16px;
+}
+
+.timeline .timeline-media img {
+  display: block;
+  max-width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 12%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline .timeline-item,
+  .timeline .timeline-marker {
+    transition: none;
+  }
+}
